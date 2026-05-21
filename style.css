@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.myclock {
+  height: 80vmin;
+  width: 80vmin;
+  background-color: rgb(0, 0, 0);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#border {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  z-index: 10;
+  border: 5px dashed gold;
+  animation: clock 8s linear infinite;
+  transform-origin: center;
+}
+.myclock video {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.elements {
+  position: absolute;
+  font-size: 25px;
+  font-weight: bolder;
+  color: gold;
+  transform-origin: bottom;
+}
+#top {
+  top: 15px;
+}
+#right {
+  right: 15px;
+}
+#bottom {
+  bottom: 15px;
+}
+#left {
+  left: 15px;
+}
+#circle {
+  height: 15px;
+  width: 15px;
+  background-color: gold;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+#seconds {
+  height: 35%;
+  width: 5px;
+  background-color: white;
+  bottom: 50%;
+  clip-path: polygon(50% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+  animation: clock 60s steps(60) infinite;
+}
+
+#minutes {
+  height: 30%;
+  width: 5px;
+  background-color: white;
+  bottom: 50%;
+  transform: rotate(45deg);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+  animation: clock 3600s linear infinite;
+}
+#hours {
+  height: 25%;
+  width: 5px;
+  background-color: gold;
+  bottom: 50%;
+  transform: rotate(25deg);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 100%, 0% 100%, 0% 15%);
+  animation: clock 43150s linear infinite;
+}
+
+@keyframes clock {
+  /* 0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  } */
+
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
